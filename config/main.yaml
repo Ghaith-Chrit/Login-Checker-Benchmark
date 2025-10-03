@@ -1,0 +1,44 @@
+demo_run: false
+scaling_benchmark_run: true
+scaling_benchmark:
+  min_items: 10
+  max_items: 1e4
+  num_steps: 4
+  queries_ratio: 0.2
+  fix_queries_ratio: true
+  structures_to_test:
+  - hashtable
+  - linear
+  - sorted
+  - bloom
+  - cuckoo
+  exclude_structures_above: 
+  - ["linear", 1e4]
+  - ["sorted", 1e4]
+  seed: 42
+  num_trials: 3
+  save_result_path: null
+bloom_filter:
+  capacity: null
+  error_rate: 0.01
+  first_hash_name: sha256
+  second_hash_name: md5
+cuckoo_filter:
+  bucket_size: 1
+  fingerprint_size: 32
+  max_kicks: 500
+  first_hash_name: sha256
+  second_hash_name: md5
+hashtable:
+  initial_capacity: 16
+  max_load_factor: 0.7
+  hash_name: sha256
+print_config:
+  plot_avg_per_op: true
+  print_avg_per_op: true
+  plot_throughput: false
+  print_throughput: false
+  plot_fp: true
+  print_fp: true
+  plot_failed_inserts: true
+  print_failed_inserts: true
